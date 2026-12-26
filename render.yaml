@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: tenetic-genie-portal
+    runtime: node
+    plan: free
+    rootDir: ui
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TENETIC_MODE
+        value: auto
+      - key: DATABRICKS_CATALOG
+        value: tenetic
+      - key: DATABRICKS_HOST
+        sync: false
+      - key: DATABRICKS_TOKEN
+        sync: false
+      - key: DATABRICKS_WAREHOUSE_ID
+        sync: false
+      - key: DATABRICKS_GENIE_SPACE_ID
+        sync: false
+      - key: GENIE_SPACE_ID_AUDIENCE
+        sync: false
+      - key: GENIE_SPACE_ID_RANKINGS
+        sync: false
+      - key: GENIE_SPACE_ID_ENGAGEMENT
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

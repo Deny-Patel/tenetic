@@ -1,0 +1,41 @@
+# ==============================================================================
+# TENETIC - Databricks Asset Bundle (DAB) Configuration
+# ==============================================================================
+# Manages deployment of:
+#   - Unity Catalog schemas (bronze, silver, gold, platinum, semantic, governance)
+#   - Lakeflow Medallion + Platinum + Metric Views + Genie Validation Job
+# ==============================================================================
+
+bundle:
+  name: tenetic_comscore_analytics
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog_name:
+    description: Target Unity Catalog name for Tenetic Medallion & Semantic layers
+    default: tenetic
+  warehouse_id:
+    description: Databricks SQL Warehouse ID for SQL tasks, Metric Views, and Genie
+    default: ""
+  supabase_url:
+    description: Supabase Project REST API base URL (e.g. https://xyz.supabase.co)
+    default: ""
+  supabase_secret_scope:
+    description: Databricks Secret Scope containing supabase_service_key
+    default: tenetic-secrets
+  genie_space_id:
+    description: Target Databricks AI/BI Genie Space ID for automated validation
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+    variables:
+      catalog_name: tenetic_dev
+  prod:
+    mode: production
+    variables:
+      catalog_name: tenetic

@@ -1,0 +1,93 @@
+# ==============================================================================
+# TENETIC - Lakeflow Multi-Layer Medallion + Platinum + Semantic Job
+# ==============================================================================
+
+resources:
+  jobs:
+    tenetic_medallion_platinum_pipeline:
+      name: "[${bundle.target}] Tenetic Comscore Medallion & Platinum Pipeline"
+      description: >
+        End-to-end orchestration: Supabase REST API -> Bronze -> Silver ->
+        Gold Star Schema -> Platinum Analytics Marts -> Unity Catalog Metric Views ->
+        Genie Semantic Validation.
+      parameters:
+        - name: catalog_name
+          default: ${var.catalog_name}
+        - name: supabase_url
+          default: ${var.supabase_url}
+        - name: supabase_secret_scope
+          default: ${var.supabase_secret_scope}
+        - name: genie_space_id
+          default: ${var.genie_space_id}
+
+      tasks:
+        - task_key: setup_unity_catalog
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/pipelines/00_unity_catalog_setup.sql
+            parameters:
+              catalog_name: "{{job.parameters.catalog_name}}"
+
+        - task_key: ingest_bronze_supabase
+          depends_on:
+            - task_key: setup_unity_catalog
+          spark_python_task:
+            python_file: ../src/pipelines/01_bronze_supabase_ingestion.py
+            parameters:
+              - "--catalog"
+              - "{{job.parameters.catalog_name}}"
+              - "--supabase-url"
+              - "{{job.parameters.supabase_url}}"
+              - "--secret-scope"
+              - "{{job.parameters.supabase_secret_scope}}"
+
+        - task_key: transform_silver_cleansing
+          depends_on:
+            - task_key: ingest_bronze_supabase
+          spark_python_task:
+            python_file: ../src/pipelines/02_silver_cleansing_conformance.py
+            parameters:
+              - "--catalog"
+              - "{{job.parameters.catalog_name}}"
+
+        - task_key: build_gold_star_schema
+          depends_on:
+            - task_key: transform_silver_cleansing
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/pipelines/03_gold_star_schema.sql
+            parameters:
+              catalog_name: "{{job.parameters.catalog_name}}"
+
+        - task_key: build_platinum_marts
+          depends_on:
+            - task_key: build_gold_star_schema
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/pipelines/04_platinum_analytics_marts.sql
+            parameters:
+              catalog_name: "{{job.parameters.catalog_name}}"
+
+        - task_key: deploy_semantic_metric_views
+          depends_on:
+            - task_key: build_platinum_marts
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/semantic/05_metric_views.sql
+            parameters:
+              catalog_name: "{{job.parameters.catalog_name}}"
+
+        - task_key: validate_genie_semantic_layer
+          depends_on:
+            - task_key: deploy_semantic_metric_views
+          spark_python_task:
+            python_file: ../genie/validate_genie.py
+            parameters:
+              - "--catalog"
+              - "{{job.parameters.catalog_name}}"
+              - "--space-id"
+              - "{{job.parameters.genie_space_id}}"

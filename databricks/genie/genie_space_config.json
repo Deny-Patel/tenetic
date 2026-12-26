@@ -1,0 +1,56 @@
+{
+  "title": "Tenetic — Comscore Intelligence Genie",
+  "description": "Natural-language analytics assistant powered strictly by Unity Catalog Metric Views over Tenetic's Comscore Intelligence Medallion & Platinum layers.",
+  "semantic_tables": [
+    "tenetic.semantic.mv_comscore_audience",
+    "tenetic.semantic.mv_quarterly_property_performance",
+    "tenetic.semantic.mv_executive_property_rankings"
+  ],
+  "specialist_spaces": {
+    "audience_reach": {
+      "title": "Tenetic Genie — Audience & Reach Specialist",
+      "description": "Specializes in unique visitors, audience reach %, digital traffic, and property share across Total Digital and demographic segments.",
+      "tables": [
+        "tenetic.semantic.mv_executive_property_rankings",
+        "tenetic.semantic.mv_comscore_audience"
+      ]
+    },
+    "rankings_growth": {
+      "title": "Tenetic Genie — Rankings, Quarterly & Growth Specialist",
+      "description": "Specializes in Top-N rankings, quarterly average monthly audience, MoM/QoQ/YoY growth rates, and historical trends.",
+      "tables": [
+        "tenetic.semantic.mv_executive_property_rankings",
+        "tenetic.semantic.mv_quarterly_property_performance",
+        "tenetic.semantic.mv_comscore_audience"
+      ]
+    },
+    "engagement_platforms": {
+      "title": "Tenetic Genie — Engagement & Cross-Platform Specialist",
+      "description": "Specializes in engagement intensity (minutes per visitor), visits per visitor, stickiness, and Desktop vs Mobile Web vs Mobile App vs CTV comparisons.",
+      "tables": [
+        "tenetic.semantic.mv_comscore_audience"
+      ]
+    },
+    "category_geography": {
+      "title": "Tenetic Genie — Category & Geography Specialist",
+      "description": "Specializes in industry category market share, vertical benchmarks, and country/region comparisons (US, UK, CA, IN, DE).",
+      "tables": [
+        "tenetic.semantic.mv_executive_property_rankings",
+        "tenetic.semantic.mv_comscore_audience"
+      ]
+    }
+  },
+  "default_filters": {
+    "platform_code": "TOTAL_DIGITAL",
+    "segment_code": "TOTAL_18P",
+    "default_geo_code": "US"
+  },
+  "suggested_questions": [
+    "Which property performed best this month?",
+    "Show me the top five properties by audience.",
+    "Which property had the highest audience last quarter?",
+    "How has audience changed compared with last year?",
+    "Compare desktop vs mobile app vs CTV engagement for StreamPulse Video",
+    "What is each property's category market share in the United Kingdom this month?"
+  ]
+}

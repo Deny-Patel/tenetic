@@ -1,0 +1,90 @@
+{
+  "suite_name": "Tenetic Genie Validation Benchmark (PDF Section 17.7)",
+  "evaluation_dimensions": [
+    "question_interpretation",
+    "data_usage",
+    "metric_usage",
+    "filtering",
+    "aggregation",
+    "final_result"
+  ],
+  "test_cases": [
+    {
+      "id": "VAL-01",
+      "category": "Property Ranking (Current Month)",
+      "question": "Which property performed best this month?",
+      "paraphrase_group": "top_property_current",
+      "expected_semantic_view": "mv_executive_property_rankings",
+      "expected_metric": "audience",
+      "expected_filters": ["is_latest_month = TRUE", "platform_code = 'TOTAL_DIGITAL'", "segment_code = 'TOTAL_18P'"],
+      "expected_aggregation": "DESC LIMIT 1 without summing across platforms or segments",
+      "expected_top_property": "StreamPulse Video"
+    },
+    {
+      "id": "VAL-01B",
+      "category": "Paraphrase Consistency (PDF Sec 8.3)",
+      "question": "What was the top property by audience this month?",
+      "paraphrase_group": "top_property_current",
+      "expected_semantic_view": "mv_executive_property_rankings",
+      "expected_metric": "audience",
+      "expected_filters": ["is_latest_month = TRUE", "platform_code = 'TOTAL_DIGITAL'", "segment_code = 'TOTAL_18P'"],
+      "expected_aggregation": "DESC LIMIT 1 without summing across platforms or segments",
+      "expected_top_property": "StreamPulse Video"
+    },
+    {
+      "id": "VAL-02",
+      "category": "Top-N Ranking (PDF Sec 18)",
+      "question": "Show me the top five properties by audience.",
+      "paraphrase_group": "top_5_properties",
+      "expected_semantic_view": "mv_executive_property_rankings",
+      "expected_metric": "audience",
+      "expected_filters": ["is_latest_month = TRUE", "geo_code = 'US'"],
+      "expected_aggregation": "GROUP BY property_name ORDER BY audience DESC LIMIT 5",
+      "expected_top_property": "StreamPulse Video"
+    },
+    {
+      "id": "VAL-03",
+      "category": "Quarterly Grain Safety (PDF Sec 4 & 17.6)",
+      "question": "Which property had the highest audience last quarter?",
+      "paraphrase_group": "top_property_last_quarter",
+      "expected_semantic_view": "mv_quarterly_property_performance",
+      "expected_metric": "avg_monthly_audience",
+      "expected_filters": ["is_latest_completed_quarter = TRUE", "platform_code = 'TOTAL_DIGITAL'", "segment_code = 'TOTAL_18P'"],
+      "expected_aggregation": "AVG monthly unique visitors across quarter (never SUM across months)",
+      "expected_top_property": "StreamPulse Video"
+    },
+    {
+      "id": "VAL-04",
+      "category": "Year-over-Year Growth (PDF Sec 2 & 7.4)",
+      "question": "How has audience changed compared with last year?",
+      "paraphrase_group": "yoy_growth",
+      "expected_semantic_view": "mv_executive_property_rankings",
+      "expected_metric": "yoy_growth_pct",
+      "expected_filters": ["is_latest_month = TRUE", "geo_code = 'US'"],
+      "expected_aggregation": "YoY percentage delta vs 12 months prior",
+      "expected_top_property": "StreamPulse Video"
+    },
+    {
+      "id": "VAL-05",
+      "category": "Cross-Platform Disaggregation (PDF Sec 6.4 & 7.3)",
+      "question": "Compare audience and engagement across platforms for StreamPulse Video this month.",
+      "paraphrase_group": "platform_breakdown",
+      "expected_semantic_view": "mv_comscore_audience",
+      "expected_metric": "unique_visitors, avg_minutes_per_visitor",
+      "expected_filters": ["is_latest_month = TRUE", "is_platform_rollup = FALSE", "segment_code = 'TOTAL_18P'"],
+      "expected_aggregation": "Exclude TOTAL_DIGITAL rollup when breaking down by component platforms",
+      "expected_top_property": "StreamPulse Video"
+    },
+    {
+      "id": "VAL-06",
+      "category": "Category & Geography Analysis (PDF Sec 17.3)",
+      "question": "What is each property's category market share in the United Kingdom this month?",
+      "paraphrase_group": "category_share_uk",
+      "expected_semantic_view": "mv_executive_property_rankings",
+      "expected_metric": "category_share_pct",
+      "expected_filters": ["is_latest_month = TRUE", "geo_code = 'UK'"],
+      "expected_aggregation": "Share within category and geography slice",
+      "expected_top_property": "MetroSports Live"
+    }
+  ]
+}

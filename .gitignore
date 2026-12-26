@@ -1,0 +1,24 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+build/
+.vite/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Databricks Asset Bundle local state
+.databricks/
+
+# Python / Spark artifacts
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
