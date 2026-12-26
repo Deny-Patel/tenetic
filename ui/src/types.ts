@@ -3,7 +3,7 @@ export interface HealthStatus {
   latestReportMonth: string;
   supabase: {
     configured: boolean;
-    mode: "supabase_live" | "local_dataset";
+    mode: "supabase_live" | "databricks_sql" | "local_dataset";
   };
   databricksGenie: {
     configured: boolean;
@@ -60,7 +60,7 @@ export interface GenieResponse {
 }
 
 export interface LiveTelemetry {
-  mode: "supabase_live" | "local_dataset";
+  mode: "supabase_live" | "databricks_sql" | "local_dataset";
   latestMonth: string;
   totalUsVisitors: number;
   activeProperties: number;

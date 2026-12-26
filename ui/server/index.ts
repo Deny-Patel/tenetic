@@ -42,13 +42,20 @@ app.get("/api/health", (_req, res) => {
   const db = getDatabricksConfig();
   const forceSandbox = process.env.TENETIC_MODE === "sandbox";
   const specialists = listSpecialistAgents();
+  const sqlLive = Boolean(db.host && db.token && db.warehouseId) && !forceSandbox;
   res.json({
     status: "ok",
     timestamp: new Date().toISOString(),
+    teneticMode: process.env.TENETIC_MODE || "auto",
     latestReportMonth: LATEST_MONTH,
     supabase: {
-      configured: sb.configured && !forceSandbox,
-      mode: sb.configured && !forceSandbox ? "supabase_live" : "local_dataset",
+      configured: (sb.configured && !forceSandbox) || sqlLive,
+      mode:
+        sb.configured && !forceSandbox
+          ? "supabase_live"
+          : sqlLive
+            ? "databricks_sql"
+            : "local_dataset",
     },
     databricksGenie: {
       configured: db.configured && !forceSandbox,
@@ -228,8 +235,12 @@ async function executeSupervisorQuery(
   }
 
   const dbCfg = getDatabricksConfig(routing.spaceId);
-  const useLive =
-    speedMode !== "instant" && dbCfg.configured && process.env.TENETIC_MODE !== "sandbox";
+  const forceLive = process.env.TENETIC_MODE === "live";
+  const forceSandbox = process.env.TENETIC_MODE === "sandbox";
+  if (forceLive && !dbCfg.configured) {
+    throw new Error("TENETIC_MODE=live requires Databricks Genie credentials to be configured.");
+  }
+  const useLive = !forceSandbox && dbCfg.configured && (forceLive || speedMode !== "instant");
 
   const safeConversationId =
     params.conversationId && params.conversationSpaceId === routing.spaceId

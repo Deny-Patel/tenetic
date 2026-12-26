@@ -77,7 +77,11 @@ export const PortalHomeTab: React.FC<PortalHomeTabProps> = ({
               </span>
               <span className="inline-flex items-center gap-1 text-emerald-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                {telemetry?.mode === "supabase_live" ? "Supabase Live" : "Local Sync"}
+                {telemetry?.mode === "supabase_live"
+                  ? "Supabase Live"
+                  : telemetry?.mode === "databricks_sql"
+                    ? "Databricks Live SQL"
+                    : "Local Sync"}
               </span>
             </div>
             <div className="space-y-3">

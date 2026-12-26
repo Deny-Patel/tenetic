@@ -11,7 +11,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: TENETIC_MODE
-        value: auto
+        value: live
       - key: DATABRICKS_CATALOG
         value: tenetic
       - key: DATABRICKS_HOST

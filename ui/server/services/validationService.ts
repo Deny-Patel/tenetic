@@ -60,6 +60,10 @@ export async function runValidationBenchmark(): Promise<{
 }> {
   const cases = loadValidationSuite();
   const dbCfg = getDatabricksConfig();
+  const forceLive = process.env.TENETIC_MODE === "live";
+  if (forceLive && !dbCfg.configured) {
+    throw new Error("TENETIC_MODE=live requires Databricks Genie credentials to run validation.");
+  }
   const useLive = dbCfg.configured && process.env.TENETIC_MODE !== "sandbox";
 
   const results: ValidationResult[] = [];

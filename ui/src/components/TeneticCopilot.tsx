@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   Send,
   Sparkles,
-  Zap,
   Brain,
   Copy,
   Check,
@@ -100,7 +99,7 @@ export const TeneticCopilot: React.FC<TeneticCopilotProps> = ({
 }) => {
   const [agents, setAgents] = useState<SpecialistAgent[]>([]);
   const [selectedDomain, setSelectedDomain] = useState<string>("auto");
-  const [speed, setSpeed] = useState<AssistantSpeed>("instant");
+  const [speed, setSpeed] = useState<AssistantSpeed>("live_genie");
   const [input, setInput] = useState("");
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [loading, setLoading] = useState(false);
@@ -298,25 +297,13 @@ export const TeneticCopilot: React.FC<TeneticCopilotProps> = ({
           <div className="inline-flex rounded-lg bg-black/25 p-0.5 text-[10px] font-semibold">
             <button
               type="button"
-              onClick={() => setSpeed("instant")}
-              className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition ${
-                speed === "instant"
-                  ? "bg-[#5ACC9B] text-[#001A63]"
-                  : "text-[#DCE8FF] hover:bg-white/10"
-              }`}
-              title="Instant response (<50ms)"
-            >
-              <Zap className="h-3 w-3" /> Fast
-            </button>
-            <button
-              type="button"
               onClick={() => setSpeed("hybrid")}
               className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition ${
                 speed === "hybrid"
                   ? "bg-white text-[#001A63]"
                   : "text-[#DCE8FF] hover:bg-white/10"
               }`}
-              title="Verified Cache + Live Genie Agent"
+              title="Verified Live Cache + Live Genie Agent"
             >
               <Sparkles className="h-3 w-3" /> Hybrid
             </button>
@@ -325,10 +312,10 @@ export const TeneticCopilot: React.FC<TeneticCopilotProps> = ({
               onClick={() => setSpeed("live_genie")}
               className={`inline-flex items-center gap-1 rounded-md px-2 py-1 transition ${
                 speed === "live_genie"
-                  ? "bg-[#95B9FF] text-[#001A63]"
+                  ? "bg-[#5ACC9B] text-[#001A63]"
                   : "text-[#DCE8FF] hover:bg-white/10"
               }`}
-              title="Always query fresh live Genie agent"
+              title="Always query fresh live Databricks Genie agent"
             >
               <Brain className="h-3 w-3" /> Live
             </button>
